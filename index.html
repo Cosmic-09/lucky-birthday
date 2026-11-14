@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#fff8f4" />
+		<meta name="description" content="A little birthday celebration, made just for you." />
+		<title>Happiest Birthday, You!</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="style.css?v=3" />
+		<script src="script.js?v=3" defer></script>
+	</head>
+	<body>
+		<div class="page-wash" aria-hidden="true"></div>
+		<header class="topbar">
+			<a class="wordmark" href="#top" aria-label="Back to the birthday welcome">
+				<span class="wordmark-heart" aria-hidden="true">&#9829;</span>
+				<span>a little day for you</span>
+			</a>
+			<nav class="site-nav" aria-label="Main navigation">
+				<a href="#memories">Memories</a>
+				<a href="#note">A little note</a>
+				<a href="#surprise">Surprise</a>
+			</nav>
+			<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play birthday music">
+				<span class="music-icon" aria-hidden="true">&#9835;</span>
+				<span id="music-label">Play music</span>
+			</button>
+		</header>
+
+		<main>
+			<section class="hero section-shell" id="top" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="eyebrow"><span class="eyebrow-line"></span> today, the whole world gets a little brighter</p>
+					<h1 id="hero-title">HAPPIEST<br /><span>BIRTHDAY!</span></h1>
+					<p class="hero-subtitle">Today is all about celebrating you!</p>
+					<p class="hero-intro">A few favorite moments, a little note, and one very big wish for the loveliest person to celebrate.</p>
+					<a class="button button-primary" href="#memories">Let the celebration begin <span aria-hidden="true">&#8595;</span></a>
+					<p class="audio-status" id="audio-status" aria-live="polite">A song is waiting whenever you are.</p>
+				</div>
+				<div class="hero-art" aria-label="A favorite birthday memory">
+					<div class="hero-sunburst" aria-hidden="true"></div>
+					<div class="hero-photo-wrap">
+						<img class="hero-photo" src="assets/images/IMG-20261114-WA0023.jpg" alt="A favorite memory, saved just for your birthday" fetchpriority="high" />
+						<span class="photo-sticker" aria-hidden="true">the<br />main<br />character</span>
+					</div>
+					<span class="hero-sparkle sparkle-one" aria-hidden="true">&#10022;</span>
+					<span class="hero-sparkle sparkle-two" aria-hidden="true">&#10022;</span>
+					<span class="hero-note" aria-hidden="true">so glad it's you</span>
+				</div>
+				<a class="scroll-cue" href="#memories"><span aria-hidden="true">&#8595;</span> keep the good feelings going</a>
+			</section>
+
+			<section class="memories section-shell" id="memories" aria-labelledby="memories-title">
+				<div class="section-heading" data-reveal>
+					<p class="eyebrow"><span class="eyebrow-line"></span> little moments, big feelings</p>
+					<h2 id="memories-title">A gallery of <em>you</em></h2>
+					<p>Every photo is a tiny reminder of how lucky we are to know you.</p>
+				</div>
+				<div class="photo-grid" id="photo-grid" aria-label="Birthday photo memories"></div>
+				<p class="gallery-footnote" data-reveal>Tap any photo to take a closer look <span aria-hidden="true">&#10022;</span></p>
+			</section>
+
+			<section class="note-section" id="note" aria-labelledby="note-title">
+				<div class="note-inner section-shell" data-reveal>
+					<div class="note-mark" aria-hidden="true">&#10077;</div>
+					<p class="eyebrow">a note from the heart</p>
+					<h2 id="note-title">For someone who makes <em>ordinary days</em> feel special</h2>
+					<div class="message-copy">
+						<p>Happy birthday to one of my favorite people. I hope this next trip around the sun brings you the same warmth, laughter, and kindness that you give so freely to everyone around you.</p>
+						<p>May there be new places to discover, old friends close by, and a hundred little reasons to feel loved. You deserve all of it, and so much more.</p>
+						<p class="message-signoff">All my love, today and always <span aria-hidden="true">&#9829;</span></p>
+					</div>
+					<span class="note-doodle" aria-hidden="true">made with love</span>
+				</div>
+			</section>
+
+			<section class="surprise section-shell" id="surprise" aria-labelledby="surprise-title">
+				<div class="surprise-copy" data-reveal>
+					<p class="eyebrow"><span class="eyebrow-line"></span> there's one more thing</p>
+					<h2 id="surprise-title">A little something<br /><em>just for you</em></h2>
+					<p>Save this one for a quiet moment. It's made with a whole lot of love.</p>
+					<button class="button button-primary surprise-button" id="open-video" type="button">
+						<span aria-hidden="true">&#9993;</span> A Special Surprise for You &#128140;
+					</button>
+				</div>
+				<div class="cake-scene" data-reveal aria-label="A little birthday cake with glowing candles">
+					<span class="cake-spark cake-spark-one" aria-hidden="true">&#10022;</span>
+					<span class="cake-spark cake-spark-two" aria-hidden="true">&#10022;</span>
+					<div class="cake-tier cake-tier-top">
+						<span></span><span></span>
+						<div class="candles" aria-hidden="true">
+							<i><b></b></i><i><b></b></i><i><b></b></i>
+						</div>
+					</div>
+					<div class="cake-tier cake-tier-bottom"><span></span><span></span><span></span></div>
+					<div class="cake-plate"></div>
+					<p class="cake-caption">make a wish, birthday girl</p>
+				</div>
+			</section>
+
+			<section class="final-wish" aria-labelledby="final-title">
+				<div class="final-wish-inner section-shell" data-reveal>
+					<p class="eyebrow">one last thing</p>
+					<h2 id="final-title">The world is better<br />with <em>you</em> in it.</h2>
+					<button class="wish-button" id="make-wish" type="button">Make a wish <span aria-hidden="true">&#10022;</span></button>
+					<p class="wish-countdown" id="wish-countdown" aria-live="polite"></p>
+					<p class="final-signoff">Happy birthday, beautiful human. <span aria-hidden="true">&#9829;</span></p>
+				</div>
+				<span class="final-flower flower-left" aria-hidden="true">&#10047;</span>
+				<span class="final-flower flower-right" aria-hidden="true">&#10047;</span>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="wordmark" href="#top"><span class="wordmark-heart" aria-hidden="true">&#9829;</span><span>made with so much love</span></a>
+			<a href="#top" class="back-to-top">Back to the top &#8593;</a>
+		</footer>
+
+		<audio id="birthday-audio" autoplay loop preload="auto"></audio>
+
+		<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+			<button class="dialog-close" type="button" data-close-lightbox aria-label="Close photo viewer">&#10005;</button>
+			<button class="lightbox-arrow lightbox-previous" type="button" aria-label="Previous photo">&#8592;</button>
+			<figure class="lightbox-figure">
+				<img id="lightbox-image" alt="" />
+				<figcaption id="lightbox-caption"></figcaption>
+			</figure>
+			<button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">&#8594;</button>
+		</dialog>
+
+		<dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+			<div class="video-dialog-header">
+				<div>
+					<p class="eyebrow">a little love, on film</p>
+					<h2 id="video-dialog-title">Your birthday surprise</h2>
+				</div>
+				<div class="video-header-actions">
+					<a class="video-download" id="download-video" href="assets/video/bday-video.mp4" download="birthday-surprise.mp4">Download video &#8595;</a>
+					<button class="dialog-close video-close" id="close-video" type="button" aria-label="Close video">&#10005;</button>
+				</div>
+			</div>
+			<video id="surprise-video" controls playsinline preload="none" aria-label="Birthday surprise video"></video>
+			<p class="video-status" id="video-status" aria-live="polite">Your surprise is ready.</p>
+		</dialog>
+
+		<div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+	</body>
+</html>
