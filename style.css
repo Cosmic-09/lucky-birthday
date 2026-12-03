@@ -186,27 +186,51 @@ a { color: inherit; }
 .message-signoff span { color: var(--cherry); font-family: var(--sans); font-size: .9rem; }
 .note-doodle { position: absolute; right: 3%; bottom: 48px; color: var(--cherry-dark); font-family: var(--script); font-size: 1.35rem; transform: rotate(-8deg); }
 
-.surprise { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 40px; min-height: 500px; padding-top: 76px; padding-bottom: 76px; }
-.surprise-copy { max-width: 480px; }
+.surprise {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	min-height: 0;
+	margin-top: 28px;
+	margin-bottom: 28px;
+	padding: clamp(52px, 8vw, 88px) 24px;
+	overflow: hidden;
+	border: 1px solid rgba(201, 56, 85, .16);
+	border-radius: 30px;
+	background: radial-gradient(ellipse at 50% 0%, rgba(245, 197, 169, .3), transparent 58%), linear-gradient(135deg, #fffdfa, #fff1ed 62%, #f9eee8);
+	box-shadow: 0 18px 48px rgba(99, 49, 58, .08);
+	text-align: center;
+}
+.surprise::before, .surprise::after {
+	position: absolute;
+	z-index: -1;
+	width: 190px;
+	height: 190px;
+	border: 1px solid rgba(201, 56, 85, .12);
+	border-radius: 50%;
+	content: "";
+}
+.surprise::before { top: -125px; left: -88px; box-shadow: 0 0 0 18px rgba(255, 255, 255, .22), 0 0 0 38px rgba(201, 56, 85, .035); }
+.surprise::after { right: -112px; bottom: -132px; box-shadow: 0 0 0 18px rgba(255, 255, 255, .22), 0 0 0 38px rgba(201, 56, 85, .035); }
+.surprise-copy { max-width: 580px; margin-inline: auto; }
+.surprise .eyebrow { justify-content: center; }
 .surprise h2 { margin-bottom: 15px; }
-.surprise-copy > p:not(.eyebrow) { max-width: 350px; margin: 0 0 24px; color: var(--muted); font-size: .88rem; line-height: 1.8; }
-.surprise-button { min-height: 54px; }
-.surprise-button span { font-size: 1.1rem; }
-.cake-scene { position: relative; display: flex; min-height: 360px; flex-direction: column; align-items: center; justify-content: center; }
-.cake-plate { width: min(85%, 330px); height: 18px; border-radius: 50%; background: #e8a9a7; box-shadow: 0 8px 0 #d99597; }
-.cake-tier { position: relative; display: flex; align-items: center; justify-content: space-around; border: 1px solid rgba(120, 55, 62, .08); background: #f3c6b3; box-shadow: inset 0 -7px rgba(220, 147, 142, .35); }
-.cake-tier span { width: 18px; height: 18px; margin-top: -6px; border-radius: 0 0 50% 50%; background: #fff8ed; }
-.cake-tier-bottom { z-index: 1; width: min(74%, 285px); height: 90px; border-radius: 7px 7px 18px 18px; }
-.cake-tier-top { width: min(51%, 195px); height: 66px; margin-bottom: -2px; border-radius: 8px 8px 16px 16px; background: #efb4b1; }
-.candles { position: absolute; top: -45px; left: 50%; z-index: 2; display: flex; gap: 27px; transform: translateX(-50%); }
-.candles i { position: relative; display: block; width: 8px; height: 45px; border-radius: 3px 3px 1px 1px; background: repeating-linear-gradient(135deg, #fff7e6 0 5px, #d95566 5px 8px); }
-.candles b { position: absolute; top: -14px; left: 1px; width: 7px; height: 12px; border-radius: 60% 40% 55% 45%; background: #f5bd4b; box-shadow: 0 0 13px rgba(245, 189, 75, .7); animation: flame-flicker 1.4s ease-in-out infinite alternate; }
-.candles i:nth-child(2) b { animation-delay: .35s; }
-.candles i:nth-child(3) b { animation-delay: .7s; }
-.cake-caption { margin: 27px 0 0; color: var(--cherry-dark); font-family: var(--script); font-size: 1.55rem; }
-.cake-spark { position: absolute; color: #c89b48; font-size: 1.4rem; }
-.cake-spark-one { top: 18%; left: 14%; }
-.cake-spark-two { top: 31%; right: 11%; color: var(--cherry); font-size: 1.8rem; }
+.surprise-copy > p:not(.eyebrow) { max-width: 390px; margin: 0 auto 30px; color: var(--muted); font-size: .92rem; line-height: 1.8; }
+.surprise-button {
+	min-height: 68px;
+	gap: 12px;
+	padding: 16px 30px;
+	border: 1px solid rgba(255, 255, 255, .45);
+	border-radius: 999px;
+	background: linear-gradient(135deg, #d94e69, #ad2948);
+	box-shadow: 0 12px 26px rgba(156, 38, 63, .24), inset 0 1px rgba(255, 255, 255, .25);
+	font-size: .94rem;
+	letter-spacing: .01em;
+}
+.surprise-button:hover { background: linear-gradient(135deg, #c93855, #8f203b); box-shadow: 0 16px 30px rgba(156, 38, 63, .3), inset 0 1px rgba(255, 255, 255, .25); }
+.surprise-button:focus-visible { outline: 3px solid var(--cherry-dark); outline-offset: 4px; }
+.surprise-button span { font-size: 1.2rem; }
+.surprise-button .surprise-button-sparkle { color: var(--butter); font-size: 1rem; }
 
 .final-wish { position: relative; overflow: hidden; color: #fff8f4; background: var(--cherry-dark); text-align: center; }
 .final-wish-inner { position: relative; z-index: 1; padding-top: 88px; padding-bottom: 88px; }
@@ -258,7 +282,6 @@ a { color: inherit; }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(17px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes twinkle { 0%, 100% { opacity: .6; transform: scale(.85) rotate(-8deg); } 50% { opacity: 1; transform: scale(1.12) rotate(8deg); } }
-@keyframes flame-flicker { from { transform: rotate(-5deg) scale(.92); } to { transform: rotate(7deg) scale(1.08); } }
 @keyframes confetti-fall { to { transform: translate3d(var(--drift), 110svh, 0) rotate(var(--spin)); opacity: 0; } }
 
 @media (min-width: 1400px) {
@@ -268,7 +291,7 @@ a { color: inherit; }
 	.hero { grid-template-columns: 1fr .85fr; gap: 22px; min-height: 680px; }
 	.hero h1 { font-size: clamp(3.1rem, 8vw, 5.2rem); }
 	.photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-	.surprise { min-height: 440px; }
+	.surprise { min-height: 0; }
 }
 @media (max-width: 620px) {
 	html { scroll-padding-top: 4.4rem; }
@@ -302,11 +325,10 @@ a { color: inherit; }
 	.note-inner h2 { font-size: 2.32rem; }
 	.message-copy p { font-size: .86rem; line-height: 1.85; }
 	.note-doodle { right: 4%; bottom: 25px; font-size: 1.15rem; }
-	.surprise { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding-top: 75px; padding-bottom: 63px; }
+	.surprise { margin-top: 16px; margin-bottom: 16px; padding: 55px 20px; border-radius: 24px; }
 	.surprise h2 { font-size: 2.8rem; }
 	.surprise-copy > p:not(.eyebrow) { font-size: .84rem; }
-	.surprise-button { min-height: 50px; padding-inline: 15px; font-size: .73rem; }
-	.cake-scene { min-height: 310px; }
+	.surprise-button { min-height: 62px; max-width: 100%; padding-inline: 20px; font-size: .84rem; }
 	.final-wish-inner { padding-top: 72px; padding-bottom: 72px; }
 	.final-wish h2 { font-size: 3.05rem; }
 	.final-flower { font-size: 8rem; }
